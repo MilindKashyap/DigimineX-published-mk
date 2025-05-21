@@ -1,0 +1,144 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page background and font settings */
+body {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Container for the content */
+.container {
+    max-width: 700px;
+    margin: 40px auto 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px 20px;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Header styles */
+h1 {
+    text-align: center;
+    font-size: 2em;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.top-bar {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.holiday-header {
+    font-weight: bold;
+    font-size: 1.3em;
+    margin-top: 20px;
+    margin-bottom: 18px;
+    color: #fbbf24;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.holiday-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.holiday-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    padding: 18px 20px;
+    border-left: 6px solid #fbbf24;
+    transition: all 0.3s ease;
+}
+
+.holiday-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.holiday-icon {
+    font-size: 2em;
+    color: #fbbf24;
+    margin-right: 18px;
+}
+
+.holiday-info {
+    flex: 1;
+}
+
+.holiday-date {
+    font-weight: bold;
+    color: #fff;
+    font-size: 1.1em;
+}
+
+.holiday-reason {
+    color: #e5e7eb;
+    font-size: 1.08em;
+    margin-top: 2px;
+}
+
+.go-back-button {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    background: #3498db;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.go-back-button:hover {
+    background: #2980b9;
+    transform: translateY(-50%) translateY(-2px);
+}
+
+/* Media query for mobile responsiveness */
+@media (max-width: 600px) {
+    .container {
+        padding: 12px 2vw;
+        margin: 10px;
+    }
+    .holiday-card {
+        padding: 10px 8px;
+    }
+    h1 {
+        font-size: 1.3em;
+    }
+    .top-bar {
+        font-size: 1.2em;
+        padding: 15px 0;
+    }
+} 

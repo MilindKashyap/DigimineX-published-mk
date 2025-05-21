@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiMineX - Worker Holidays</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/holiday.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="page2.html" class="go-back-button">Go Back</a>
+        <i class="fa-solid fa-calendar-days"></i> DigiMineX - Worker Holidays
+    </div>
+    <div id="google_translate_element"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,hi',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <div class="container">
+        <h1>Worker Holidays</h1>
+        <div class="holiday-header">NATIONAL HOLIDAYS</div>
+        <div class="holiday-list" id="holiday-list">
+            <!-- Holidays will be dynamically added here -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            function displayHoliday(holiday) {
+                const holidayList = document.getElementById('holiday-list');
+                const holidayElement = document.createElement('div');
+                holidayElement.classList.add('holiday-card');
+                holidayElement.innerHTML = `
+                    <span class="holiday-icon"><i class="fa-solid fa-umbrella-beach"></i></span>
+                    <div class="holiday-info">
+                        <div class="holiday-date">${holiday.date}</div>
+                        <div class="holiday-reason">${holiday.reason}</div>
+                    </div>
+                `;
+                holidayList.appendChild(holidayElement);
+            }
+
+            const holidays = [
+                { date: '16-Sep-2024', reason: 'Eid' },
+                { date: '02-Oct-2024', reason: 'Gandhi Jayanti' },
+                { date: '01-Nov-2024', reason: 'Diwali' },
+                { date: '15-Nov-2024', reason: 'Guru Nanak Jayanti' },
+                { date: '25-Dec-2024', reason: 'Christmas Day' },
+                { date: '01-Jan-2025', reason: 'New Year\'s Day' },
+                { date: '26-Jan-2025', reason: 'Republic Day' },
+                { date: '08-Apr-2025', reason: 'Ram Navami' },
+                { date: '25-Mar-2025', reason: 'Holi' },
+                { date: '29-Mar-2025', reason: 'Good Friday' },
+                { date: '01-May-2025', reason: 'Labour Day' },
+                { date: '16-Sep-2025', reason: 'Eid' },
+                { date: '15-Aug-2025', reason: 'Independence Day' },
+                { date: '02-Oct-2025', reason: 'Gandhi Jayanti' },
+                { date: '01-Nov-2025', reason: 'Diwali' },
+                { date: '15-Nov-2025', reason: 'Guru Nanak Jayanti' },
+                { date: '25-Dec-2025', reason: 'Christmas Day' },
+            ];
+
+            holidays.forEach(holiday => {
+                displayHoliday(holiday);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiMineX - Digital Mining Excellence</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div id="google_translate_element"></div>
+<script>
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+    }, 'google_translate_element');
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <div class="container">
+        <header>
+            <h1>Welcome to DigiMineX</h1>
+        </header>
+        <div class="content">
+            <div class="logo-container">
+                <img src="../images/new logo.png" alt="DigiMineX Logo" class="logo">
+            </div>
+            <div class="form-container">
+                <div class="form-toggle">
+                    <button class="toggle-btn active" data-form="login">Login</button>
+                    <button class="toggle-btn" data-form="signup">Sign Up</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="form active">
+                    <h2>Login</h2>
+                    <input type="text" placeholder="Registration ID / Email / Phone" id="loginIdentifier" required>
+                    <input type="password" placeholder="Password" id="loginPassword" required>
+                    <div class="remember-forgot">
+                        <label><input type="checkbox"> Remember me</label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" id="sign">Sign In</button>
+                    <a href="#" class="help-link">Need assistance? Get Help Here</a>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signupForm" class="form">
+                    <h2>Sign Up</h2>
+                    <input type="text" placeholder="Full Name" id="signupName" required>
+                    <input type="email" placeholder="Email Address" id="signupEmail" required>
+                    <input type="tel" placeholder="Phone Number" id="signupPhone" required>
+                    <input type="password" placeholder="Password" id="signupPassword" required>
+                    <input type="password" placeholder="Confirm Password" id="signupConfirmPassword" required>
+                    <select id="signupRole" required>
+                        <option value="">Select Role</option>
+                        <option value="worker">Worker</option>
+                        <option value="supervisor">Supervisor</option>
+                    </select>
+                    <button type="submit" id="signup">Create Account</button>
+                </form>
+
+                <div class="app-links">
+                    <a href="#"><img src="../images/googleplay.webp" alt="Google Play"></a>
+                    <a href="#"><img src="../images/appstore.png" alt="App Store"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// User management functions
+const UserManager = {
+    // Initialize users in localStorage if not exists
+    init: function() {
+        if (!localStorage.getItem('users')) {
+            localStorage.setItem('users', JSON.stringify([]));
+        }
+    },
+
+    // Get all users
+    getUsers: function() {
+        return JSON.parse(localStorage.getItem('users')) || [];
+    },
+
+    // Add new user
+    addUser: function(user) {
+        const users = this.getUsers();
+        users.push(user);
+        localStorage.setItem('users', JSON.stringify(users));
+    },
+
+    // Find user by email
+    findUserByEmail: function(email) {
+        const users = this.getUsers();
+        return users.find(user => user.email === email);
+    },
+
+    // Find user by identifier (email, phone, or name)
+    findUserByIdentifier: function(identifier) {
+        const users = this.getUsers();
+        return users.find(user => 
+            user.email === identifier || 
+            user.phone === identifier || 
+            user.name === identifier
+        );
+    }
+};
+
+// Initialize user management
+UserManager.init();
+
+// Form toggle functionality
+document.querySelectorAll('.toggle-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        const formType = button.dataset.form;
+        document.querySelectorAll('.form').forEach(form => form.classList.remove('active'));
+        document.getElementById(formType + 'Form').classList.add('active');
+    });
+});
+
+// Sign up form handler
+document.getElementById('signupForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const phone = document.getElementById('signupPhone').value;
+    const password = document.getElementById('signupPassword').value;
+    const confirmPassword = document.getElementById('signupConfirmPassword').value;
+    const role = document.getElementById('signupRole').value;
+
+    // Basic validation
+    if (!name || !email || !phone || !password || !confirmPassword || !role) {
+        alert('Please fill in all fields');
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+    }
+
+    if (password.length < 6) {
+        alert('Password must be at least 6 characters long');
+        return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address');
+        return;
+    }
+
+    // Phone validation
+    const phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(phone)) {
+        alert('Please enter a valid 10-digit phone number');
+        return;
+    }
+
+    // Show loading state
+    const submitButton = document.getElementById('signup');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Creating Account...';
+
+    try {
+        // Get existing users or initialize empty array
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // Check if user already exists
+        if (users.some(user => user.email === email)) {
+            alert('Email already registered!');
+            return;
+        }
+
+        // Create new user object with all necessary properties
+        const newUser = {
+            name: name,
+            email: email,
+            phone: phone,
+            password: password,
+            role: role,
+            employeeId: email, // Using email as employeeId for now
+            department: '[Specify Department]', // You might want to add a department field to the form
+            shiftHandovers: [], // Initialize an empty array for handovers
+            createdAt: new Date().toISOString()
+        };
+
+        // Add user to storage
+        users.push(newUser);
+        localStorage.setItem('users', JSON.stringify(users));
+
+        // Set current user with full details
+        localStorage.setItem('currentUser', JSON.stringify({
+            name: newUser.name,
+            email: newUser.email,
+            employeeId: newUser.employeeId,
+            role: newUser.role,
+            department: newUser.department
+        }));
+
+        alert('Account created successfully!');
+        window.location.href = 'page2.html';
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error creating account: ' + error.message);
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Create Account';
+    }
+});
+
+// Login form handler
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const identifier = document.getElementById('loginIdentifier').value;
+    const password = document.getElementById('loginPassword').value;
+
+    if (!identifier || !password) {
+        alert('Please fill in all fields');
+        return;
+    }
+
+    // Show loading state
+    const submitButton = document.getElementById('sign');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Signing In...';
+
+    try {
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const user = users.find(u => 
+            (u.email === identifier || u.phone === identifier) && 
+            u.password === password
+        );
+        
+        if (!user) {
+            throw new Error('Invalid credentials');
+        }
+
+        // Store logged in user info with all necessary details from the found user object
+        localStorage.setItem('currentUser', JSON.stringify({
+            name: user.name,
+            email: user.email,
+            employeeId: user.employeeId, // Use employeeId directly from the user object
+            role: user.role,
+            department: user.department // Use department directly from the user object
+        }));
+
+        alert('Login successful!');
+        window.location.href = 'page2.html';
+
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Login failed: ' + error.message);
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Sign In';
+    }
+});
+    </script>
+
+    <style>
+        select {
+            background-color: #eee;
+            border: none;
+            padding: 12px 15px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 5px;
+        }
+    </style>
+</body>
+</html>

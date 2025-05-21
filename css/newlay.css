@@ -1,0 +1,335 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+.top-bar {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.go-back-button {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background: #3498db;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.go-back-button:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.header {
+    text-align: center;
+    padding: 100px 20px 40px;
+    background: rgba(0, 0, 0, 0.6);
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header h2 {
+    font-size: 1.2em;
+    color: #bdc3c7;
+    font-weight: normal;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.worker-selection {
+    color: black;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.worker-selection h3 {
+    color: #3498db;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+}
+
+.worker-select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 1em;
+}
+
+.selected-worker-info {
+    background: rgba(52, 152, 219, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+.worker-details h4 {
+    color: #3498db;
+    margin: 0 0 15px 0;
+    font-size: 1.2em;
+}
+
+.worker-details p {
+    margin: 8px 0;
+    color: #ecf0f1;
+}
+
+.worker-details strong {
+    color: #3498db;
+}
+
+.handover-form {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.handover-form h3 {
+    color: #3498db;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #3498db;
+    font-weight: 500;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.handover-list {
+    margin-top: 30px;
+}
+
+.handover-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.handover-item:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.handover-item p {
+    margin: 8px 0;
+    color: #ecf0f1;
+}
+
+.handover-item strong {
+    color: #3498db;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .box {
+        padding: 20px;
+    }
+    
+    .header {
+        padding: 80px 15px 30px;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .worker-selection {
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .worker-select {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid #4B5563;
+        border-radius: 5px;
+        color: white;
+    }
+
+    .selected-worker-info {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 15px;
+    }
+
+    .worker-details {
+        color: white;
+    }
+
+    .worker-details h4 {
+        margin: 0 0 10px 0;
+        color: #FBBF24;
+    }
+
+    .worker-details p {
+        margin: 5px 0;
+    }
+
+    .worker-details strong {
+        color: #FBBF24;
+    }
+
+    .handover-form {
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #FBBF24;
+    }
+
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid #4B5563;
+        border-radius: 5px;
+        color: white;
+        resize: vertical;
+    }
+
+    .submit-btn {
+        background-color: #FBBF24;
+        color: black;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+        background-color: #F59E0B;
+    }
+}
+
+/* Form input and select styles */
+.safety-form input[type="text"],
+.safety-form textarea,
+.safety-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    background-color: #000;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.safety-form select option {
+    background-color: #000;
+    color: #fff;
+}
+
+.safety-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2C69.4a17.6%2C17.6%2C0%2C0%2C0%2C-24.7%2C0L146.2%2C205.9L34.4%2C69.4a17.6%2C17.6%2C0%2C0%2C0%2C-24.7%2C0%2C17.6%2C17.6%2C0%2C0%2C0%2C0%2C24.9l118%2C118.3a17.6%2C17.6%2C0%2C0%2C0%2C24.7%2C0l118%2C-118.3A17.6%2C17.6%2C0%2C0%2C0%2C287%2C69.4Z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 12px auto;
+} 

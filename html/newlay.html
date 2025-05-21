@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift Handover</title>
+    <link rel="stylesheet" href="../css/newlay.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="page2.html" class="go-back-button">Go Back</a>
+    </div>
+
+    <div class="header">
+        <h1>Shift Handover</h1>
+        <h2>Record and manage shift transitions</h2>
+    </div>
+
+    <div class="container">
+        <div class="box">
+            <div class="worker-selection">
+                <h3>Select Worker</h3>
+                <select class="worker-select" id="worker-select">
+                    <option value="">Select a worker</option>
+                    <!-- Worker options will be loaded here -->
+                </select>
+                <div class="selected-worker-info" id="selected-worker-info">
+                    <div class="worker-details">
+                        <h4>Selected Worker Details</h4>
+                        <p><strong>Name:</strong> <span id="worker-name"></span></p>
+                        <p><strong>Employee ID:</strong> <span id="worker-id"></span></p>
+                        <p><strong>Department:</strong> <span id="worker-department"></span></p>
+                        <p><strong>Role:</strong> <span id="worker-role"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="handover-form box">
+                <h3>Shift Handover Details</h3>
+                <div class="form-group">
+                    <label for="shift-notes">Shift Notes:</label>
+                    <textarea id="shift-notes" placeholder="Enter notes about the shift..."></textarea>
+                </div>
+                <button class="submit-btn" onclick="submitHandover()">Submit Handover</button>
+            </div>
+
+            <div class="handover-list">
+                <h3>Recent Handovers</h3>
+                <!-- Recent handovers will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const workerSelect = document.getElementById('worker-select');
+            const selectedWorkerInfo = document.getElementById('selected-worker-info');
+            const workerNameSpan = document.getElementById('worker-name');
+            const workerIdSpan = document.getElementById('worker-id');
+            const workerDepartmentSpan = document.getElementById('worker-department');
+            const workerRoleSpan = document.getElementById('worker-role');
+
+            // Get all registered users from localStorage
+            const allUsers = JSON.parse(localStorage.getItem('users')) || [];
+            console.log('All users:', allUsers);
+            
+            // Filter for workers
+            const workers = allUsers.filter(user => user.role && user.role.toLowerCase() === 'worker');
+            console.log('Filtered workers:', workers);
+
+            // Clear existing options except the default
+            workerSelect.innerHTML = '';
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = 'Select a worker';
+            workerSelect.appendChild(defaultOption);
+
+            // Populate the dropdown with worker names
+            workers.forEach(worker => {
+                const option = document.createElement('option');
+                option.value = worker.employeeId;
+                option.textContent = worker.name;
+                option.dataset.workerName = worker.name; // Store the name in the option
+                workerSelect.appendChild(option);
+            });
+
+            // Event listener for when a worker is selected from the dropdown
+            workerSelect.addEventListener('change', (event) => {
+                const selectedEmployeeId = event.target.value;
+                const selectedWorker = workers.find(worker => worker.employeeId === selectedEmployeeId);
+                
+                if (selectedWorker) {
+                    workerNameSpan.textContent = selectedWorker.name || 'N/A';
+                    workerIdSpan.textContent = selectedWorker.employeeId || 'N/A';
+                    workerDepartmentSpan.textContent = selectedWorker.department || 'N/A';
+                    workerRoleSpan.textContent = selectedWorker.role || 'N/A';
+                    selectedWorkerInfo.style.display = 'block';
+                } else {
+                    workerNameSpan.textContent = '';
+                    workerIdSpan.textContent = '';
+                    workerDepartmentSpan.textContent = '';
+                    workerRoleSpan.textContent = '';
+                    selectedWorkerInfo.style.display = 'none';
+                }
+            });
+            
+             // If a user is already selected on load (e.g., auto-selected by browser persistence), display their info
+             if (workerSelect.value) {
+                 const initialSelectedWorker = workers.find(worker => worker.employeeId === workerSelect.value);
+                 if (initialSelectedWorker) {
+                     workerNameSpan.textContent = initialSelectedWorker.name || 'N/A';
+                     workerIdSpan.textContent = initialSelectedWorker.employeeId || 'N/A';
+                     workerDepartmentSpan.textContent = initialSelectedWorker.department || 'N/A';
+                     workerRoleSpan.textContent = initialSelectedWorker.role || 'N/A';
+                     selectedWorkerInfo.style.display = 'block';
+                 } else {
+                     selectedWorkerInfo.style.display = 'none';
+                 }
+             } else {
+                 selectedWorkerInfo.style.display = 'none'; // Hide info box initially if no worker is selected
+             }
+
+        });
+
+        function submitHandover() {
+            const selectedWorkerId = document.getElementById('worker-select').value;
+            const shiftNotes = document.getElementById('shift-notes').value;
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!selectedWorkerId) {
+                alert('Please select a worker.');
+                return;
+            }
+            
+            if (!shiftNotes) {
+                alert('Please enter shift notes.');
+                return;
+            }
+
+            // Get the selected worker's details
+            const allUsers = JSON.parse(localStorage.getItem('users')) || [];
+            const selectedWorker = allUsers.find(user => user.employeeId === selectedWorkerId);
+
+            if (!selectedWorker) {
+                alert('Error: Selected worker not found.');
+                return;
+            }
+
+            // Create handover object with all necessary fields
+            const handover = {
+                id: Date.now(),
+                workerId: selectedWorker.employeeId,
+                workerName: selectedWorker.name, // Make sure we're using the worker's name
+                notes: shiftNotes,
+                timestamp: new Date().toLocaleString(),
+                fromName: currentUser.name,
+                fromId: currentUser.employeeId,
+                location: currentUser.department,
+                status: 'Pending',
+                acknowledged: false
+            };
+
+            console.log('Creating new handover:', handover);
+
+            // Get existing handovers from localStorage or initialize an empty array
+            const existingHandoverData = localStorage.getItem('shiftHandoverData');
+            const handovers = existingHandoverData ? JSON.parse(existingHandoverData) : [];
+
+            // Add the new handover to the beginning of the array
+            handovers.unshift(handover);
+
+            // Save the updated array back to localStorage
+            localStorage.setItem('shiftHandoverData', JSON.stringify(handovers));
+
+            console.log('All handovers after saving:', handovers);
+
+            // Clear the form
+            alert('Shift handover submitted successfully!');
+            document.getElementById('shift-notes').value = '';
+            document.getElementById('worker-select').value = '';
+            document.getElementById('selected-worker-info').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

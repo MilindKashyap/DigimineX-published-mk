@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Management - DigiMineX</title>
+    <link rel="stylesheet" href="../css/safety.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="page2.html" class="go-back-button">Go Back</a>
+        <a href="https://www.dgms.gov.in/" target="_blank" class="govt-link">DGMS Official Site</a>
+    </div>
+
+    <div class="header">
+        <h1>Safety Management</h1>
+        <h2>Monitor and manage safety protocols and incidents</h2>
+    </div>
+
+    <div class="container">
+        <div class="box">
+            <div class="safety-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">98%</div>
+                    <div class="metric-label">Safety Compliance</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">Active Incidents</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">45</div>
+                    <div class="metric-label">Days Without Incident</div>
+                </div>
+            </div>
+
+            <div class="safety-form">
+                <h3>Report Safety Issue</h3>
+                <form id="safetyForm">
+                    <div class="form-group">
+                        <label for="issueType">Issue Type:</label>
+                        <select id="issueType" required>
+                            <option value="">Select issue type...</option>
+                            <option value="equipment">Equipment Safety</option>
+                            <option value="environmental">Environmental Hazard</option>
+                            <option value="procedural">Procedural Violation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location:</label>
+                        <input type="text" id="location" required placeholder="Enter location details">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <textarea id="description" required placeholder="Describe the safety issue in detail"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority Level:</label>
+                        <select id="priority" required>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Report</button>
+                </form>
+            </div>
+
+            <div class="safety-reports">
+                <h3>Recent Safety Reports</h3>
+                <div class="report-item">
+                    <div class="report-header">
+                        <div class="report-title">Equipment Maintenance Required</div>
+                        <div class="report-date">Feb 20, 2024</div>
+                    </div>
+                    <div class="report-content">
+                        <p>Ventilation system in Section B requires immediate maintenance. Air quality readings are below standard levels.</p>
+                    </div>
+                    <span class="report-status status-critical">Critical</span>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-header">
+                        <div class="report-title">Safety Training Update</div>
+                        <div class="report-date">Feb 19, 2024</div>
+                    </div>
+                    <div class="report-content">
+                        <p>New safety protocols have been implemented. All workers must complete the updated training module.</p>
+                    </div>
+                    <span class="report-status status-pending">Pending</span>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-header">
+                        <div class="report-title">Emergency Exit Signage</div>
+                        <div class="report-date">Feb 18, 2024</div>
+                    </div>
+                    <div class="report-content">
+                        <p>Emergency exit signs in Zone 3 have been replaced and are now fully functional.</p>
+                    </div>
+                    <span class="report-status status-resolved">Resolved</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('safetyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const issueType = document.getElementById('issueType').value;
+            const location = document.getElementById('location').value;
+            const description = document.getElementById('description').value;
+            const priority = document.getElementById('priority').value;
+
+            // Create new report item
+            const reportsContainer = document.querySelector('.safety-reports');
+            const newReport = document.createElement('div');
+            newReport.className = 'report-item';
+            newReport.innerHTML = `
+                <div class="report-header">
+                    <div class="report-title">${issueType.charAt(0).toUpperCase() + issueType.slice(1)} Issue</div>
+                    <div class="report-date">${new Date().toLocaleDateString()}</div>
+                </div>
+                <div class="report-content">
+                    <p><strong>Location:</strong> ${location}</p>
+                    <p>${description}</p>
+                </div>
+                <span class="report-status status-${priority}">${priority.charAt(0).toUpperCase() + priority.slice(1)}</span>
+            `;
+
+            // Add to the top of the list
+            reportsContainer.insertBefore(newReport, reportsContainer.firstChild.nextSibling);
+
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>

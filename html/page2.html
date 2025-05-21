@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Summary - DigiMineX</title>
+    <link rel="stylesheet" href="../css/page2.css">
+</head>
+<body>
+    <div id="google_translate_element"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,hi',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    
+    <div class="container">
+        <div class="sidebar">
+            <img src="../images/new logo.png" alt="DigiMineX Logo" class="logo">
+            <div class="live-news">
+                <h2>Live Updates</h2>
+                <div class="news-ticker">
+                    <div class="news-content">
+                        <p>Safety protocols updated for Q1 2024</p>
+                        <p>New equipment maintenance schedule released</p>
+                        <p>Team Alpha achieves zero incidents milestone</p>
+                        <p>Environmental impact assessment completed</p>
+                        <p>Community outreach program launched</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="profile-summary">
+                <h2>Welcome, <span id="user-name">User</span></h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="profile-info">
+                <div class="profile-pic">
+                    <img src="../images/profile-pic.jpg" alt="Profile Picture" id="profile-image">
+                    <input type="file" id="photo-upload" accept="image/*" style="display: none !important;" onchange="handleImageUpload(event)">
+                    <button class="upload-btn" onclick="document.getElementById('photo-upload').click()">Upload Photo</button>
+                </div>
+                <div class="details">
+                    <h2>Profile Information</h2>
+                    <p><strong>Name:</strong> <span id="profile-name">John Doe</span></p>
+                    <p><strong>Employee ID:</strong> <span id="employee-id">EMP001</span></p>
+                    <p><strong>Department:</strong> <span id="department">Operations</span></p>
+                    <p><strong>Role:</strong> <span id="role">Supervisor</span></p>
+                    <p><strong>Status:</strong> <span class="active">Active</span></p>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <a href="newlay.html" id="shift-handover-btn">Shift Handover</a>
+                <a href="updates.html">Updates</a>
+                <a href="new.html">Safety Reports</a>
+                <a href="holiday.html">Holidays</a>
+            </div>
+
+            <div class="task-section">
+                <h3>Today's Tasks</h3>
+                <ul>
+                    <li>Complete safety inspection</li>
+                    <li>Review maintenance reports</li>
+                    <li>Update team schedule</li>
+                </ul>
+            </div>
+
+            <div class="alert-section">
+                <h3>Alerts</h3>
+                <button onclick="showAddAlertForm()">Add Alert</button>
+                <div id="addAlertForm" class="add-alert-form hidden">
+                    <div class="form-group">
+                        <label for="alertTitle">Alert Title:</label>
+                        <input type="text" id="alertTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alertDescription">Description:</label>
+                        <textarea id="alertDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="alertPriority">Priority:</label>
+                        <select id="alertPriority">
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    <button onclick="submitAlert()" class="submit-alert-btn">Submit</button>
+                    <button onclick="hideAddAlertForm()" class="cancel-alert-btn">Cancel</button>
+                </div>
+                <ul class="alert-list">
+                    <li>
+                        <strong>Equipment Maintenance Required</strong>
+                        <p>Machine A needs immediate attention</p>
+                        <small>Priority: High</small>
+                    </li>
+                    <li>
+                        <strong>Safety Training Update</strong>
+                        <p>New safety protocols to be implemented</p>
+                        <small>Priority: Medium</small>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Shift Handover Display Section -->
+            <div class="shift-handover-display-section task-section">
+                <h3>Shift Handovers Received</h3>
+                <div id="handovers-list">
+                    <!-- Handovers will be loaded here -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Function to get URL parameters
+        function getParameterByName(name, url = window.location.href) {
+            name = name.replace(/[\[\]]/g, '\\$&');
+            const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                  results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, ' '));
+        }
+
+        // Handle image upload
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('profile-image');
+                    img.src = e.target.result;
+                    localStorage.setItem('profileImage', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Load user data and handovers
+        function loadUserData() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('user-name').textContent = currentUser.name;
+                document.getElementById('profile-name').textContent = currentUser.name;
+                document.getElementById('employee-id').textContent = currentUser.employeeId;
+                document.getElementById('department').textContent = currentUser.department;
+                document.getElementById('role').textContent = currentUser.role;
+                
+                const savedImage = localStorage.getItem('profileImage');
+                if (savedImage) {
+                    document.getElementById('profile-image').src = savedImage;
+                }
+
+                // Hide Shift Handover button if user role is 'worker'
+                if (currentUser.role.toLowerCase() === 'worker') {
+                    const shiftHandoverButton = document.getElementById('shift-handover-btn');
+                    if (shiftHandoverButton) {
+                        shiftHandoverButton.style.display = 'none';
+                    }
+                }
+
+                // Load and display handovers for the current worker
+                loadAndDisplayHandovers(currentUser.employeeId);
+
+            }
+        }
+
+        // Show add alert form
+        function showAddAlertForm() {
+            document.getElementById('addAlertForm').classList.remove('hidden');
+        }
+
+        // Hide add alert form
+        function hideAddAlertForm() {
+            document.getElementById('addAlertForm').classList.add('hidden');
+        }
+
+        // Submit alert
+        function submitAlert() {
+            const title = document.getElementById('alertTitle').value;
+            const description = document.getElementById('alertDescription').value;
+            const priority = document.getElementById('alertPriority').value;
+
+            if (!title || !description) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Get current user info
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            // Create alert object
+            const newAlert = {
+                id: Date.now(), // Unique ID for the alert
+                title: title,
+                description: description,
+                priority: priority,
+                createdBy: currentUser.name,
+                timestamp: new Date().toLocaleString(),
+                department: currentUser.department
+            };
+
+            // Get existing alerts or initialize empty array
+            const existingAlerts = JSON.parse(localStorage.getItem('alerts')) || [];
+            
+            // Add new alert to the beginning of the array
+            existingAlerts.unshift(newAlert);
+            
+            // Save back to localStorage
+            localStorage.setItem('alerts', JSON.stringify(existingAlerts));
+
+            // Clear form
+            document.getElementById('alertTitle').value = '';
+            document.getElementById('alertDescription').value = '';
+            document.getElementById('alertPriority').value = 'high';
+            hideAddAlertForm();
+
+            // Refresh alerts display
+            loadAlerts();
+        }
+
+        // Function to load and display alerts
+        function loadAlerts() {
+            const alertList = document.querySelector('.alert-list');
+            const alerts = JSON.parse(localStorage.getItem('alerts')) || [];
+
+            if (alerts.length === 0) {
+                alertList.innerHTML = '<p>No alerts available.</p>';
+                return;
+            }
+
+            alertList.innerHTML = alerts.map(alert => `
+                <li class="alert-item ${alert.priority}">
+                    <div class="alert-header">
+                        <span class="alert-title">${alert.title}</span>
+                        <span class="alert-date">${alert.timestamp}</span>
+                    </div>
+                    <div class="alert-content">
+                        <p class="alert-message">${alert.description}</p>
+                    </div>
+                    <div class="alert-meta">
+                        <span class="alert-priority">Priority: ${alert.priority}</span>
+                        <span class="alert-department">Department: ${alert.department}</span>
+                    </div>
+                    <small>Posted by: ${alert.createdBy}</small>
+                </li>
+            `).join('');
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Function to load and display handovers
+        function loadAndDisplayHandovers(workerId) {
+            const handoversListDiv = document.getElementById('handovers-list');
+            handoversListDiv.innerHTML = ''; // Clear current list
+
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            console.log('Current user:', currentUser);
+
+            const existingHandoverData = localStorage.getItem('shiftHandoverData');
+            const handovers = existingHandoverData ? JSON.parse(existingHandoverData) : [];
+            console.log('All handovers in storage:', handovers);
+
+            const isSupervisor = currentUser.role.toLowerCase() === 'supervisor';
+
+            if (handovers.length > 0) {
+                handovers.forEach(handover => {
+                    const handoverElement = document.createElement('div');
+                    handoverElement.classList.add('handover-item');
+                    
+                    // Check if current user is the worker who received this handover
+                    const isCurrentWorker = handover.workerId === currentUser.employeeId;
+                    const isWorker = currentUser.role.toLowerCase() === 'worker';
+
+                    // Handle potentially undefined names
+                    const displayFromName = handover.fromName || '[Unknown Sender]';
+                    const displayWorkerName = handover.workerName || '[Unknown Worker]';
+                    const displayLocation = handover.location || '[Unknown Location]';
+                    const displayStatus = handover.status || '[Unknown Status]';
+                    
+                    handoverElement.innerHTML = `
+                        <div class="handover-header">
+                            <span class="handover-type">From: ${displayFromName} To: ${displayWorkerName}</span>
+                            <span class="handover-date">${handover.timestamp}</span>
+                            ${isSupervisor ? `
+                                <button class="delete-handover-btn" onclick="deleteHandover('${handover.id}')" title="Delete Handover">X</button>
+                            ` : ''}
+                        </div>
+                        <div class="handover-content">
+                            <p class="handover-notes"><strong>Notes:</strong> ${handover.notes}</p>
+                            <p><strong>Location:</strong> ${displayLocation}</p>
+                            <p><strong>Status:</strong> ${displayStatus}</p>
+                        </div>
+                        ${isWorker && isCurrentWorker && !handover.acknowledged ? `
+                        <div class="handover-actions">
+                            <button class="tick-btn" onclick="acknowledgeHandover('${handover.id}')" title="Accept Handover">
+                                ✓
+                            </button>
+                        </div>
+                        ` : ''}
+                        ${handover.acknowledged ? `
+                        <div class="handover-status">
+                            <span class="acknowledged-status">Acknowledged by ${handover.workerName || '[Unknown Worker]'}</span>
+                        </div>
+                        ` : ''}
+                    `;
+                    handoversListDiv.appendChild(handoverElement);
+                });
+            } else {
+                handoversListDiv.innerHTML = '<p class="no-handovers">No handovers available.</p>';
+            }
+        }
+
+        // Function to acknowledge a handover
+        function acknowledgeHandover(handoverId) {
+            const existingHandoverData = localStorage.getItem('shiftHandoverData');
+            let handovers = existingHandoverData ? JSON.parse(existingHandoverData) : [];
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            const handoverIndex = handovers.findIndex(h => h.id == handoverId);
+            if (handoverIndex !== -1) {
+                handovers[handoverIndex].acknowledged = true;
+                handovers[handoverIndex].acknowledgedAt = new Date().toLocaleString();
+                handovers[handoverIndex].status = 'Completed';
+                localStorage.setItem('shiftHandoverData', JSON.stringify(handovers));
+                
+                // Refresh the display
+                loadAndDisplayHandovers(currentUser.employeeId);
+            }
+        }
+
+        // Function to delete a handover
+        function deleteHandover(handoverId) {
+            console.log('Attempting to delete handover with ID:', handoverId, 'Type:', typeof handoverId);
+
+            const existingHandoverData = localStorage.getItem('shiftHandoverData');
+            let handovers = existingHandoverData ? JSON.parse(existingHandoverData) : [];
+            console.log('Handovers before delete:', handovers);
+            const initialLength = handovers.length;
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+            // Filter out the handover to be deleted
+            // Ensure we are comparing the ID correctly, converting handoverId to a number
+            const updatedHandovers = handovers.filter(h => h.id !== parseInt(handoverId));
+
+            console.log('Handovers after filter:', updatedHandovers);
+            console.log('Initial length:', initialLength, 'Filtered length:', updatedHandovers.length);
+
+            // Save the updated array back to localStorage
+            localStorage.setItem('shiftHandoverData', JSON.stringify(updatedHandovers));
+            console.log('localStorage after delete:', localStorage.getItem('shiftHandoverData'));
+
+            console.log('Handover deleted attempt completed for ID:', handoverId);
+            
+            // Refresh the display
+            loadAndDisplayHandovers(currentUser.employeeId);
+        }
+
+        // Initialize page
+        window.onload = function() {
+            loadUserData();
+            loadAlerts();
+            // Pass currentUser.employeeId to loadAndDisplayHandovers
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                loadAndDisplayHandovers(currentUser.employeeId);
+            }
+        };
+    </script>
+</body>
+</html>

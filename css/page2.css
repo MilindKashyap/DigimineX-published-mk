@@ -1,0 +1,623 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: url('../images/new bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Container layout */
+.container {
+    display: flex;
+    padding: 20px;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Sidebar styles */
+.sidebar {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.live-news {
+    margin-top: 20px;
+}
+
+.live-news h2 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.news-ticker {
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.news-content {
+    animation: scroll 30s linear infinite;
+}
+
+.news-content p {
+    padding: 10px;
+    margin: 5px 0;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+@keyframes scroll {
+    0% { transform: translateY(100%); }
+    100% { transform: translateY(-100%); }
+}
+
+/* Main content styles */
+.content {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.profile-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.profile-summary h2 {
+    color: black;
+    color: #000;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.logout-btn {
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: black;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #FFA500, #FFD700);
+    box-shadow: 0 2px 15px rgba(255, 215, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Profile info styles */
+.profile-info {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+}
+
+/* Profile picture styles */
+.profile-pic {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fbbf24;
+    margin-bottom: 15px;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    margin-top: 0;
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    background: linear-gradient(45deg, #218838, #1ba87e);
+}
+
+.details {
+    flex: 1;
+}
+
+.details h2 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.details p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.details strong {
+    color: #555;
+}
+
+/* Button styles */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.buttons a {
+    display: block;
+    padding: 15px;
+    text-align: center;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.buttons a:hover {
+    background: #0056b3;
+}
+
+/* Section styles */
+.task-section, .alert-section, .shift-handover-section {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.task-section h3, .alert-section h3, .shift-handover-section h3 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+/* Alert form styles */
+.add-alert-form {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    color: black;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: black;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 8px;
+    background-color: white;
+    border: 1px solid #4B5563;
+    border-radius: 5px;
+    color: black;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #666;
+}
+
+.form-group select option {
+    background-color: white;
+    color: black;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.submit-alert-btn,
+.cancel-alert-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.submit-alert-btn {
+    background-color: #10B981;
+    color: white;
+}
+
+.cancel-alert-btn {
+    background-color: #6B7280;
+    color: white;
+}
+
+/* Alert list styles */
+.alert-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alert-item {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    position: relative;
+    border-left: 4px solid #FBBF24;
+}
+
+.alert-item.high {
+    border-left-color: #EF4444;
+}
+
+.alert-item.medium {
+    border-left-color: #F59E0B;
+}
+
+.alert-item.low {
+    border-left-color: #10B981;
+}
+
+.alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.alert-title {
+    font-weight: bold;
+    color: #FBBF24;
+}
+
+.alert-date {
+    color: #9CA3AF;
+    font-size: 0.9em;
+}
+
+.alert-content {
+    margin-bottom: 10px;
+}
+
+.alert-message {
+    margin: 5px 0;
+    white-space: pre-wrap;
+}
+
+.alert-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #9CA3AF;
+    font-size: 0.9em;
+}
+
+.alert-priority {
+    font-weight: bold;
+}
+
+.dismiss-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #9CA3AF;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.dismiss-btn:hover {
+    color: #EF4444;
+}
+
+.no-alerts {
+    text-align: center;
+    color: #9CA3AF;
+    padding: 20px;
+}
+
+/* Status styles */
+.active {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Google Translate Element */
+#google_translate_element {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+/* Alert button styles */
+.alert-section button {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(255, 107, 107, 0.3);
+}
+
+.alert-section button:hover {
+    background: linear-gradient(135deg, #FF8E8E, #FF6B6B);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 107, 107, 0.4);
+    color: black;
+}
+
+/* Styles for the buttons inside the form */
+.add-alert-form .submit-alert-btn,
+.add-alert-form .cancel-alert-btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.add-alert-form .submit-alert-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+}
+
+.add-alert-form .submit-alert-btn:hover {
+    background-color: #218838;
+}
+
+.add-alert-form .cancel-alert-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+
+.add-alert-form .cancel-alert-btn:hover {
+    background-color: #c82333;
+}
+
+/* Shift handover styles */
+.shift-handover-section {
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.handover-status {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.status-label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.status-value {
+    padding: 5px 10px;
+    border-radius: 3px;
+}
+
+.status-value.active {
+    background-color: #10B981;
+    color: white;
+}
+
+.status-value.inactive {
+    background-color: #6B7280;
+    color: white;
+}
+
+.handover-item {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.handover-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.handover-from {
+    font-weight: bold;
+}
+
+.handover-date {
+    color: #9CA3AF;
+}
+
+.handover-date.today {
+    color: #10B981;
+    font-weight: bold;
+}
+
+.handover-content {
+    margin: 10px 0;
+}
+
+.handover-notes {
+    white-space: pre-wrap;
+}
+
+.handover-actions {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.acknowledge-btn {
+    background-color: #3B82F6;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.acknowledge-btn:hover {
+    background-color: #2563EB;
+}
+
+.no-handovers {
+    text-align: center;
+    color: #9CA3AF;
+    padding: 20px;
+}
+
+/* Hidden elements */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+    }
+    
+    .profile-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tick-btn {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.tick-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #45a049, #4CAF50);
+}
+
+.handover-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.acknowledged-status {
+    color: #4CAF50;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.acknowledged-status::before {
+    content: '✓';
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.delete-handover-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-left: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.delete-handover-btn:hover {
+    background-color: #c82333;
+} 
