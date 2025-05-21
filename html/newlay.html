@@ -9,7 +9,7 @@
 <body>
     <div class="top-bar">
         <a href="page2.html" class="go-back-button">Go Back</a>
-    </div>
+        </div>
 
     <div class="header">
         <h1>Shift Handover</h1>
@@ -18,34 +18,34 @@
 
     <div class="container">
         <div class="box">
-            <div class="worker-selection">
+                <div class="worker-selection">
                 <h3>Select Worker</h3>
                 <select class="worker-select" id="worker-select">
                     <option value="">Select a worker</option>
                     <!-- Worker options will be loaded here -->
-                </select>
+                    </select>
                 <div class="selected-worker-info" id="selected-worker-info">
-                    <div class="worker-details">
+                        <div class="worker-details">
                         <h4>Selected Worker Details</h4>
                         <p><strong>Name:</strong> <span id="worker-name"></span></p>
                         <p><strong>Employee ID:</strong> <span id="worker-id"></span></p>
                         <p><strong>Department:</strong> <span id="worker-department"></span></p>
                         <p><strong>Role:</strong> <span id="worker-role"></span></p>
                     </div>
+                    </div>
                 </div>
-            </div>
 
             <div class="handover-form box">
                 <h3>Shift Handover Details</h3>
-                <div class="form-group">
+                    <div class="form-group">
                     <label for="shift-notes">Shift Notes:</label>
                     <textarea id="shift-notes" placeholder="Enter notes about the shift..."></textarea>
                 </div>
                 <button class="submit-btn" onclick="submitHandover()">Submit Handover</button>
-            </div>
+                </div>
 
             <div class="handover-list">
-                <h3>Recent Handovers</h3>
+                    <h3>Recent Handovers</h3>
                 <!-- Recent handovers will be loaded here -->
             </div>
         </div>
@@ -78,11 +78,11 @@
 
             // Populate the dropdown with worker names
             workers.forEach(worker => {
-                const option = document.createElement('option');
+                    const option = document.createElement('option');
                 option.value = worker.employeeId;
                 option.textContent = worker.name;
                 option.dataset.workerName = worker.name; // Store the name in the option
-                workerSelect.appendChild(option);
+                    workerSelect.appendChild(option);
             });
 
             // Event listener for when a worker is selected from the dropdown
@@ -114,12 +114,12 @@
                      workerDepartmentSpan.textContent = initialSelectedWorker.department || 'N/A';
                      workerRoleSpan.textContent = initialSelectedWorker.role || 'N/A';
                      selectedWorkerInfo.style.display = 'block';
-                 } else {
-                     selectedWorkerInfo.style.display = 'none';
-                 }
+            } else {
+                selectedWorkerInfo.style.display = 'none';
+            }
              } else {
                  selectedWorkerInfo.style.display = 'none'; // Hide info box initially if no worker is selected
-             }
+        }
 
         });
 

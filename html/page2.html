@@ -158,9 +158,9 @@
                 document.getElementById('department').textContent = currentUser.department;
                 document.getElementById('role').textContent = currentUser.role;
                 
-                const savedImage = localStorage.getItem('profileImage');
-                if (savedImage) {
-                    document.getElementById('profile-image').src = savedImage;
+                    const savedImage = localStorage.getItem('profileImage');
+                    if (savedImage) {
+                        document.getElementById('profile-image').src = savedImage;
                 }
 
                 // Hide Shift Handover button if user role is 'worker'
