@@ -303,6 +303,83 @@ body {
     .submit-btn:hover {
         background-color: #F59E0B;
     }
+    
+    .top-bar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .go-back-button {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .handover-item {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .box {
+        padding: 15px;
+    }
+    
+    .header {
+        padding: 70px 10px 20px;
+    }
+    
+    .header h1 {
+        font-size: 1.5em;
+    }
+    
+    .header h2 {
+        font-size: 1em;
+    }
+    
+    .top-bar {
+        padding: 10px;
+    }
+    
+    .go-back-button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .worker-selection {
+        padding: 15px;
+    }
+    
+    .worker-selection h3 {
+        font-size: 1.2em;
+    }
+    
+    .worker-select {
+        padding: 8px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    .handover-form {
+        padding: 15px;
+    }
+    
+    .form-group textarea {
+        padding: 8px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    .submit-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        width: 100%;
+    }
+    
+    .handover-item {
+        padding: 10px;
+    }
 }
 
 /* Form input and select styles */

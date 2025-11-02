@@ -126,13 +126,20 @@ body {
 @media (max-width: 768px) {
     .container {
         padding: 15px;
+        margin-top: 80px;
     }
     
     .box {
         padding: 20px;
     }
     
-    .top-bar h1 {
+    .top-bar {
+        padding: 12px 15px;
+        font-size: 1.2em;
+    }
+    
+    .updates-section h3,
+    .announcements-section h3 {
         font-size: 1.2em;
     }
     
@@ -140,9 +147,69 @@ body {
     .announcement-header {
         flex-direction: column;
         align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .update-header h4,
+    .announcement-header h4 {
+        font-size: 1em;
     }
     
     .date {
         margin-top: 5px;
+        font-size: 0.85em;
+    }
+    
+    .update-item,
+    .announcement-item {
+        padding: 15px;
+    }
+    
+    .update-item p,
+    .announcement-item p {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+        margin-top: 70px;
+    }
+    
+    .box {
+        padding: 15px;
+    }
+    
+    .top-bar {
+        padding: 10px;
+        font-size: 1em;
+    }
+    
+    .updates-section h3,
+    .announcements-section h3 {
+        font-size: 1em;
+        margin-bottom: 15px;
+    }
+    
+    .update-header h4,
+    .announcement-header h4 {
+        font-size: 0.95em;
+    }
+    
+    .update-item,
+    .announcement-item {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .update-item p,
+    .announcement-item p {
+        font-size: 0.85em;
+        line-height: 1.5;
+    }
+    
+    .date {
+        font-size: 0.8em;
     }
 } 

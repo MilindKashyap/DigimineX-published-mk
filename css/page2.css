@@ -547,20 +547,128 @@ body {
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
+        padding: 10px;
+        gap: 15px;
     }
     
     .sidebar {
         width: 100%;
+        padding: 15px;
+    }
+    
+    .logo {
+        max-width: 150px;
+    }
+    
+    .news-ticker {
+        height: 200px;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+    
+    .profile-summary {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        padding: 15px;
+    }
+    
+    .profile-summary h2 {
+        font-size: 1.2rem;
+    }
+    
+    .logout-btn {
+        width: 100%;
+        padding: 10px;
     }
     
     .profile-info {
         flex-direction: column;
         align-items: center;
         text-align: center;
+        padding: 15px;
+    }
+    
+    .profile-pic {
+        width: 120px;
+        height: 120px;
     }
     
     .buttons {
         grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .buttons a {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .task-section, .alert-section, .shift-handover-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .alert-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .handover-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    #google_translate_element {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 5px;
+    }
+    
+    .sidebar, .content {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .profile-summary h2 {
+        font-size: 1rem;
+    }
+    
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .upload-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .buttons a {
+        padding: 10px;
+        font-size: 13px;
+    }
+    
+    .news-ticker {
+        height: 150px;
+    }
+    
+    .news-content p {
+        font-size: 12px;
+        padding: 8px;
     }
 }
 

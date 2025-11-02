@@ -126,19 +126,99 @@ h1 {
 }
 
 /* Media query for mobile responsiveness */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .container {
-        padding: 12px 2vw;
-        margin: 10px;
+        padding: 15px;
+        margin-top: 80px;
     }
-    .holiday-card {
-        padding: 10px 8px;
-    }
+    
     h1 {
-        font-size: 1.3em;
+        font-size: 1.5em;
     }
+    
+    .holiday-header {
+        font-size: 1.1em;
+    }
+    
+    .holiday-card {
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .holiday-icon {
+        margin-right: 0;
+        margin-bottom: 10px;
+        font-size: 1.8em;
+    }
+    
+    .holiday-info {
+        width: 100%;
+    }
+    
+    .holiday-date {
+        font-size: 1em;
+    }
+    
+    .holiday-name {
+        font-size: 0.95em;
+    }
+    
     .top-bar {
         font-size: 1.2em;
         padding: 15px 0;
+    }
+    
+    .go-back-button {
+        padding: 8px 16px;
+        font-size: 14px;
+        left: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+        margin-top: 70px;
+    }
+    
+    h1 {
+        font-size: 1.2em;
+    }
+    
+    .holiday-header {
+        font-size: 1em;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .holiday-card {
+        padding: 12px;
+    }
+    
+    .holiday-icon {
+        font-size: 1.5em;
+    }
+    
+    .holiday-date {
+        font-size: 0.9em;
+    }
+    
+    .holiday-name {
+        font-size: 0.85em;
+    }
+    
+    .holiday-reason {
+        font-size: 0.85em;
+    }
+    
+    .top-bar {
+        font-size: 1em;
+        padding: 12px 0;
+    }
+    
+    .go-back-button {
+        padding: 6px 12px;
+        font-size: 12px;
     }
 } 
